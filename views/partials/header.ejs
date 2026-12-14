@@ -1,0 +1,18 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand">CamisetasShop</a>
+    <nav class="main-nav" aria-label="Navegacion principal">
+      <a href="/">Inicio</a>
+      <% const listaEstilos = (typeof estilosNav !== 'undefined' && estilosNav.length) ? estilosNav : ['casual', 'deportiva', 'vintage', 'urbana']; %>
+      <% listaEstilos.forEach(function(est) { %>
+        <a href="/categoria/<%= est %>"><%= est %></a>
+      <% }); %>
+      <a href="/sobre-nosotros">Sobre nosotros</a>
+      <% if (typeof session !== 'undefined' && session && session.logged) { %>
+        <a href="/logout">Cerrar sesion</a>
+      <% } else { %>
+        <a href="/login">Login</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

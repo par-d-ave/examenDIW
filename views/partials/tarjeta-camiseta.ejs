@@ -1,0 +1,13 @@
+<article class="card">
+  <div class="card-media">
+    <img src="<%= camiseta.imagenes && camiseta.imagenes[0] ? camiseta.imagenes[0] : 'https://picsum.photos/seed/default/600/600' %>" alt="<%= camiseta.nombre %>">
+    <% if (camiseta.oferta) { %>
+      <span class="badge-oferta">Oferta</span>
+    <% } %>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><%= camiseta.nombre %></h3>
+    <p class="card-price"><%= Number(camiseta.precio).toFixed(2) %> EUR</p>
+    <a href="/detalle/<%= camiseta.id %>" class="btn-detalle">Detalle</a>
+  </div>
+</article>
