@@ -340,6 +340,59 @@ a {
   border: 1px solid #d4d4d4;
 }
 
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.about-text p {
+  margin-top: 0;
+  margin-bottom: 14px;
+  color: #262626;
+  padding: 60px;
+}
+
+.about-media {
+  border: 1px solid #d4d4d4;
+  background-color: #f7f7f7;
+  overflow: hidden;
+}
+
+.about-media img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.about-student-box {
+  padding: 22px;
+  border: 2px dashed #737373;
+  background-color: #f7f7f7;
+  text-align: center;
+}
+
+.student-name {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #171717;
+}
+
+.student-meta {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #404040;
+}
+
 .login-box {
   max-width: 420px;
   margin-left: auto;
