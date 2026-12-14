@@ -1,4 +1,4 @@
-const store = require('./jsonStoreSync');
+const store = require('./jsonStoreSyncCamisetas');
 
 function getOfertas() {
   return store.getAll().filter((item) => Boolean(item.oferta));

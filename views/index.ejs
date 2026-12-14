@@ -1,11 +1,25 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CamisetasShop - Inicio</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="container page-main">
+    <section aria-labelledby="titulo-ofertas">
+      <h1 id="titulo-ofertas" class="section-title">Camisetas en oferta</h1>
+      <div class="grid-4">
+        <% camisetasOferta.slice(0, 4).forEach(function(camiseta) { %>
+          <%- include('partials/tarjeta-camiseta', { camiseta: camiseta }) %>
+        <% }); %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
 </html>

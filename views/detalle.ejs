@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CamisetasShop - <%= camiseta.nombre %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="container page-main">
+    <div class="detalle-grid">
+      <section class="galeria" aria-label="Galeria de imagenes">
+        <% const imgs = camiseta.imagenes && camiseta.imagenes.length ? camiseta.imagenes : ['https://picsum.photos/seed/default/600/600']; %>
+        <div class="galeria-principal">
+          <img id="imagen-principal" src="<%= imgs[0] %>" alt="<%= camiseta.nombre %>">
+        </div>
+        <div class="galeria-minis">
+          <% imgs.slice(0, 3).forEach(function(url, idx) { %>
+            <button type="button" class="miniatura-btn <%= idx === 0 ? 'is-active' : '' %>" data-src="<%= url %>" aria-label="Ver imagen <%= idx + 1 %>">
+              <img src="<%= url %>" alt="Miniatura <%= idx + 1 %> de <%= camiseta.nombre %>">
+            </button>
+          <% }); %>
+        </div>
+      </section>
+
+      <section class="ficha-camiseta">
+        <div class="ficha-top">
+          <h1><%= camiseta.nombre %></h1>
+          <% if (camiseta.oferta) { %>
+            <span class="badge-oferta">Oferta</span>
+          <% } %>
+        </div>
+
+        <p class="ficha-precio"><%= Number(camiseta.precio).toFixed(2) %> EUR</p>
+
+        <ul class="ficha-meta">
+          <li><strong>Talla:</strong> <%= camiseta.talla %></li>
+          <li><strong>Color:</strong> <%= camiseta.color %></li>
+          <li><strong>Estilo:</strong> <a href="/categoria/<%= camiseta.estilo %>"><%= camiseta.estilo %></a></li>
+        </ul>
+
+        <div class="ficha-descripcion">
+          <h2>Descripcion</h2>
+          <div class="descripcion-html">
+            <%- camiseta.descripcion %>
+          </div>
+        </div>
+
+        <% if (typeof session !== 'undefined' && session && session.logged) { %>
+          <form method="POST" action="/detalle/<%= camiseta.id %>/eliminar" class="admin-delete-box">
+            <button type="submit" class="btn-danger">Eliminar camiseta</button>
+          </form>
+        <% } %>
+      </section>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/javascripts/galeria.js"></script>
+</body>
+</html>

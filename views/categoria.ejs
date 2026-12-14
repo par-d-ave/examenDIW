@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CamisetasShop - Estilo <%= estilo %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="container page-main">
+    <div class="page-head">
+      <h1 class="section-title">Estilo: <%= estilo %></h1>
+      <form method="GET" action="/categoria/<%= estilo %>" class="filter-form">
+        <label for="color">Color:</label>
+        <select id="color" name="color">
+          <option value="">Todos</option>
+          <% coloresDisponibles.forEach(function(col) { %>
+            <option value="<%= col %>" <%= colorSeleccionado === col ? 'selected' : '' %>><%= col %></option>
+          <% }); %>
+        </select>
+        <button type="submit" class="btn-secondary">Filtrar</button>
+      </form>
+    </div>
+
+    <% if (camisetas.length === 0) { %>
+      <p class="empty-msg">No hay camisetas para este filtro.</p>
+    <% } else { %>
+      <div class="grid-4">
+        <% camisetas.forEach(function(camiseta) { %>
+          <%- include('partials/tarjeta-camiseta', { camiseta: camiseta }) %>
+        <% }); %>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
