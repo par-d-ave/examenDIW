@@ -1,3 +1,22 @@
-<h1><%= message %></h1>
-<h2><%= error.status %></h2>
-<pre><%= error.stack %></pre>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CamisetasShop - Error</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="container page-main">
+    <section class="error-box">
+      <h1 class="section-title">Error <%= (error && error.status) ? error.status : 404 %></h1>
+      <p><%= message || 'La pagina solicitada no existe.' %></p>
+      <a href="/" class="btn-primary">Volver al inicio</a>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
