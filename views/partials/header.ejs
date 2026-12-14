@@ -3,7 +3,7 @@
     <a href="/" class="brand">CamisetasShop</a>
     <nav class="main-nav" aria-label="Navegacion principal">
       <a href="/">Inicio</a>
-      <% const listaEstilos = (typeof estilosNav !== 'undefined' && estilosNav.length) ? estilosNav : ['casual', 'deportiva', 'vintage', 'urbana']; %>
+      <% const listaEstilos = (typeof estilosNav !== 'undefined' && estilosNav.length) ? estilosNav : ['Casual', 'Deportiva', 'Vintage', 'Urbana']; %>
       <% listaEstilos.forEach(function(est) { %>
         <a href="/categoria/<%= est %>"><%= est %></a>
       <% }); %>
